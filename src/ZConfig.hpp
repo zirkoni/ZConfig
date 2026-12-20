@@ -38,23 +38,21 @@ public:
     template<typename T>
     bool getValue(const std::string& section, const std::string& name, T& value)
     {
-        for(const auto& [sectionName, entries] : m_config)
+        auto secIter = m_config.find(section);
+        if(secIter != m_config.end())
         {
-            if(sectionName == section)
+            auto entry = secIter->second.find(name);
+            if(entry != secIter->second.end())
             {
-                for(const auto& [key, val] : entries)
+                if constexpr(std::is_same<T, std::string>::value)
                 {
-                    if(key == name)
+                    value = entry->second;
+                    return true;
+                } else
+                {
+                    std::istringstream is{entry->second};
+                    if(is >> value)
                     {
-                        if constexpr(std::is_same<T, std::string>::value)
-                        {
-                            value = val;
-                        } else
-                        {
-                            std::stringstream is(val);
-                            is >> value;
-                        }
-
                         return true;
                     }
                 }

@@ -1,7 +1,6 @@
 #include "ZConfig.hpp"
 #include <iostream>
 #include <iomanip>
-#include <vector>
 
 struct Tmp
 {
