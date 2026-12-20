@@ -1,4 +1,4 @@
-#include "ZConfig.h"
+#include "ZConfig.hpp"
 #include <fstream>
 
 ZConfig::ZConfig(const std::string& filename): m_filename(filename)

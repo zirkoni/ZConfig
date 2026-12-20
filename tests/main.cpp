@@ -1,4 +1,4 @@
-#include "ZConfig.h"
+#include "ZConfig.hpp"
 #include <iostream>
 #include <iomanip>
 #include <vector>
